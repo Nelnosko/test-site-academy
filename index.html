@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рич Лайн — Эстетика anti-age ухода</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #241F2E;
+    --gray: #6E6A78;
+    --violet: #8C72B1;
+    --violet-soft: #A78FC9;
+    --lavender: #D6C4EE;
+    --lavender-faint: #F3EEFA;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: #FFFFFF;
+    color: var(--ink);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+  /* Напыление сиреневого снизу с нарастанием интенсивности */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: auto 0 0 0;
+    height: 62vh;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(60% 55% at 18% 100%, rgba(221, 205, 240, .42) 0%, transparent 70%),
+      radial-gradient(55% 50% at 85% 100%, rgba(233, 216, 243, .45) 0%, transparent 70%),
+      linear-gradient(to bottom, rgba(243, 238, 250, 0) 0%, rgba(233, 222, 246, .3) 75%, rgba(221, 205, 240, .42) 100%);
+  }
+
+  /* ---------- Шапка ---------- */
+  .topbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px clamp(20px, 5vw, 64px);
+  }
+  .logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .logo img {
+    height: 52px;
+    width: auto;
+    display: block;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px -6px rgba(23, 19, 31, .18);
+  }
+  .logo span {
+    font-family: 'Instrument Serif', serif;
+    font-size: 22px;
+    letter-spacing: .1em;
+    color: var(--ink);
+  }
+  nav { display: flex; gap: clamp(18px, 3vw, 42px); }
+  nav a {
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--gray);
+    text-decoration: none;
+    padding: 8px 4px;
+    position: relative;
+    cursor: pointer;
+    transition: color .2s ease;
+  }
+  nav a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 100%;
+    bottom: 2px;
+    height: 1.5px;
+    background: var(--violet-soft);
+    transition: right .25s ease;
+  }
+  nav a:hover { color: var(--violet); }
+  nav a:hover::after { right: 0; }
+  nav a:focus-visible { outline: 2px solid var(--lavender); outline-offset: 3px; border-radius: 4px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    align-items: center;
+    gap: clamp(16px, 3vw, 48px);
+    padding: clamp(20px, 5vh, 64px) clamp(20px, 5vw, 64px) clamp(48px, 8vh, 96px);
+    max-width: 1280px;
+    margin: 0 auto;
+    min-height: calc(100dvh - 96px);
+  }
+  .hero-text { text-align: center; justify-self: center; max-width: 640px; width: 100%; min-width: 0; }
+
+  h1 {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: clamp(42px, 6.6vw, 84px);
+    line-height: 1.06;
+    color: var(--ink);
+  }
+  h1 .accent {
+    font-style: italic;
+    color: var(--violet);
+  }
+  /* мягкий маркер-подчёркивание под «anti-age» */
+  h1 .marker { position: relative; white-space: nowrap; }
+  h1 .marker::after {
+    content: "";
+    position: absolute;
+    left: -.06em;
+    right: -.06em;
+    bottom: .02em;
+    height: .28em;
+    background: linear-gradient(90deg, rgba(221, 205, 240, .55), rgba(236, 224, 247, .35));
+    border-radius: 999px;
+    z-index: -1;
+  }
+
+  /* ---------- Движок: бегущая по дуге светящаяся точка ---------- */
+  .engine {
+    display: block;
+    margin: 6px auto 0;
+    width: min(420px, 78%);
+    height: 84px;
+    overflow: visible;
+  }
+  .engine .track {
+    fill: none;
+    stroke: var(--lavender);
+    stroke-width: 1.6;
+    stroke-dasharray: 5 7;
+    opacity: .75;
+    animation: dash-flow 2.6s linear infinite;
+  }
+  .engine .track-2 {
+    fill: none;
+    stroke: rgba(201, 180, 228, .4);
+    stroke-width: 1.2;
+    stroke-dasharray: 3 9;
+    animation: dash-flow 4s linear infinite reverse;
+  }
+  .engine .orb {
+    fill: #FFFFFF;
+    stroke: var(--violet-soft);
+    stroke-width: 2;
+    filter: drop-shadow(0 0 6px rgba(140, 114, 177, .8));
+  }
+  @keyframes dash-flow {
+    to { stroke-dashoffset: -48; }
+  }
+
+  .subtitle {
+    margin: 18px auto 0;
+    font-size: clamp(15px, 1.5vw, 18px);
+    line-height: 1.7;
+    color: var(--gray);
+    max-width: 48ch;
+    font-weight: 400;
+  }
+
+  .cta {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 15px 34px;
+    border: none;
+    border-radius: 999px;
+    background: var(--violet);
+    color: #fff;
+    font-family: 'Manrope', sans-serif;
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    cursor: pointer;
+    box-shadow: 0 12px 26px -12px rgba(140, 114, 177, .45);
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .cta:hover {
+    transform: translateY(-2px);
+    background: #9B84BE;
+    box-shadow: 0 16px 32px -12px rgba(167, 143, 201, .5);
+  }
+  .cta:active { transform: translateY(0); }
+  .cta:focus-visible { outline: 3px solid var(--lavender); outline-offset: 3px; }
+
+  .hero-figure {
+    justify-self: center;
+    position: relative;
+    width: min(100%, 430px);
+  }
+  .hero-figure::before {
+    content: "";
+    position: absolute;
+    inset: 6% -10% 2% -10%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(221, 193, 235, .5), rgba(245, 189, 226, .16) 60%, transparent 100%);
+    filter: blur(8px);
+    z-index: 0;
+  }
+  .hero-figure img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 22px 34px rgba(167, 143, 201, .22));
+  }
+
+  /* ---------- Раздел «О нас» ---------- */
+  .about {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: clamp(48px, 8vh, 96px) clamp(20px, 5vw, 64px) clamp(64px, 10vh, 120px);
+    scroll-margin-top: 12px;
+  }
+  .about-inner { max-width: 760px; margin: 0 auto; }
+
+  .about h2.title {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: clamp(34px, 5vw, 60px);
+    line-height: 1.12;
+    color: var(--ink);
+    text-align: center;
+  }
+  .about h2.title .marker { position: relative; white-space: nowrap; }
+  .about h2.title .marker::after {
+    content: "";
+    position: absolute;
+    left: -.06em;
+    right: -.06em;
+    bottom: .02em;
+    height: .28em;
+    background: linear-gradient(90deg, rgba(221, 205, 240, .55), rgba(236, 224, 247, .35));
+    border-radius: 999px;
+    z-index: -1;
+  }
+
+  .lead {
+    margin: 26px auto 0;
+    max-width: 62ch;
+    font-size: clamp(15.5px, 1.5vw, 18px);
+    line-height: 1.75;
+    color: var(--gray);
+    text-align: center;
+    font-weight: 400;
+  }
+
+  /* Линейки продукции */
+  .lines {
+    margin: clamp(36px, 6vh, 56px) auto 0;
+    display: grid;
+    gap: 14px;
+    max-width: 680px;
+  }
+  .line-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 18px;
+    align-items: start;
+    padding: 20px 24px;
+    border: 1px solid rgba(214, 196, 238, .55);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .72);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 10px 30px -18px rgba(140, 114, 177, .25);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .line-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--lavender);
+    box-shadow: 0 16px 36px -18px rgba(167, 143, 201, .4);
+  }
+  .line-num {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 26px;
+    color: var(--violet-soft);
+    line-height: 1.25;
+    min-width: 32px;
+  }
+  .line-body h3 {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: clamp(20px, 2.2vw, 25px);
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .line-body p {
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--gray);
+  }
+  .line-body p em { color: var(--violet); font-style: italic; }
+
+  /* Статусы */
+  .statuses { margin: clamp(40px, 7vh, 64px) auto 0; max-width: 680px; text-align: center; }
+  .statuses-label {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--violet);
+  }
+  .badges {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: 999px;
+    background: var(--lavender-faint);
+    border: 1px solid var(--lavender);
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+    box-shadow: 0 10px 26px -16px rgba(140, 114, 177, .35);
+  }
+  .badge svg { flex: none; }
+
+  /* Эксперты */
+  .experts {
+    margin: clamp(36px, 6vh, 56px) auto 0;
+    max-width: 680px;
+    text-align: center;
+    font-size: clamp(16px, 1.6vw, 19px);
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .experts .accent { color: var(--violet); }
+
+  /* Слоган */
+  .slogan {
+    margin: clamp(36px, 6vh, 56px) auto 0;
+    max-width: 640px;
+    text-align: center;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(21px, 2.6vw, 30px);
+    line-height: 1.45;
+    color: var(--violet);
+  }
+
+  /* ---------- Тост ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translate(-50%, 20px);
+    background: var(--ink);
+    color: #fff;
+    padding: 13px 24px;
+    border-radius: 14px;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+    box-shadow: 0 16px 40px -12px rgba(23, 19, 31, .4);
+    max-width: min(90vw, 420px);
+    text-align: center;
+    z-index: 10;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- Мобильная адаптация ---------- */
+  @media (max-width: 860px) {
+    .hero {
+      grid-template-columns: 1fr;
+      min-height: 0;
+      padding-top: 4px;
+    }
+    .hero-figure { order: -1; width: min(72vw, 320px); }
+  }
+  @media (max-width: 480px) {
+    nav { gap: 14px; }
+    nav a { font-size: 14px; }
+    .logo img { height: 42px; }
+    .logo span { font-size: 18px; }
+    h1 { font-size: clamp(34px, 10.5vw, 42px); }
+    .subtitle { max-width: 100%; }
+    .cta { padding: 14px 26px; font-size: 15px; margin-top: 26px; }
+  }
+  @media (max-width: 560px) {
+    .line-item { padding: 16px 18px; gap: 14px; }
+    .badge { padding: 12px 20px; font-size: 14.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="logo" href="#top" aria-label="Рич Лайн — на главную">
+      <img src="assets-logo.jpg" alt="Логотип Рич Лайн">
+      <span>РИЧ ЛАЙН</span>
+    </a>
+    <nav aria-label="Основная навигация">
+      <a href="#top">Главная</a>
+      <a href="#about">О нас</a>
+      <a data-soon>Контакты</a>
+    </nav>
+  </header>
+
+  <main class="hero" id="top">
+    <div class="hero-text">
+      <h1>Эстетика <span class="marker">anti-age</span> <span class="accent">ухода</span></h1>
+
+      <svg class="engine" viewBox="0 0 420 84" aria-hidden="true">
+        <path id="orbit" class="track" d="M 18 12 C 120 66, 300 78, 402 26" />
+        <path class="track-2" d="M 30 6 C 130 56, 290 68, 392 18" />
+        <circle class="orb" r="5">
+          <animateMotion dur="5.5s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#orbit" />
+          </animateMotion>
+        </circle>
+      </svg>
+
+      <p class="subtitle">Индивидуальный подбор премиальных косметических средств</p>
+      <button class="cta" type="button" data-soon>Запись на online-консультацию</button>
+    </div>
+    <figure class="hero-figure">
+      <img src="assets-woman.png" alt="Силуэт женщины — неоновый профиль, стиль бренда Рич Лайн">
+    </figure>
+  </main>
+
+  <section class="about" id="about" aria-label="О премиальном бренде Рич Лайн">
+    <div class="about-inner">
+      <h2 class="title">О премиальном бренде <span class="marker">Рич Лайн</span></h2>
+
+      <p class="lead">Средства под маркой Рич Лайн разрабатывают Российские учёные, производят в России. Соответствуют международным требованиям технологий и качества.</p>
+
+      <div class="lines">
+        <article class="line-item">
+          <span class="line-num" aria-hidden="true">1.</span>
+          <div class="line-body">
+            <h3>Линия красоты и молодости</h3>
+            <p><em>anti-age</em> направление - замедление процессов старения.</p>
+          </div>
+        </article>
+        <article class="line-item">
+          <span class="line-num" aria-hidden="true">2.</span>
+          <div class="line-body">
+            <h3>Линия здоровья, долголетия</h3>
+          </div>
+        </article>
+        <article class="line-item">
+          <span class="line-num" aria-hidden="true">3.</span>
+          <div class="line-body">
+            <h3>Линия для женщин и мужчин</h3>
+          </div>
+        </article>
+      </div>
+
+      <div class="statuses">
+        <p class="statuses-label">Ежегодные статусы компании Рич Лайн с 2019 г.</p>
+        <div class="badges">
+          <span class="badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z" fill="#A78FC9"/>
+            </svg>
+            «Лучшее предприятие России»
+          </span>
+          <span class="badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z" fill="#A78FC9"/>
+            </svg>
+            «Звезда качества»
+          </span>
+        </div>
+      </div>
+
+      <p class="experts">Консультации проводят <span class="accent">Эксперты</span> с более <span class="accent">15-летним стажем</span>.</p>
+
+      <p class="slogan">Продлить Молодость и Красоту, быть Здоровыми и Счастливым с Рич Лайн доступно и легко!</p>
+    </div>
+  </section>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const toast = document.querySelector('.toast');
+    let timer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+    document.querySelectorAll('[data-soon]').forEach(el => {
+      el.addEventListener('click', () => {
+        const label = el.textContent.trim();
+        showToast(label === 'Запись на online-консультацию'
+          ? 'Форма записи появится совсем скоро — раздел в разработке'
+          : 'Раздел «' + label + '» скоро появится на сайте');
+      });
+    });
+  </script>
+</body>
+</html>

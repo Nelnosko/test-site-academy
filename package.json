@@ -1,0 +1,10 @@
+{
+  "name": "rich-line-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Сайт бренда «Рич Лайн» — Эстетика anti-age ухода",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}
